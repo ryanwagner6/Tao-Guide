@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TAO / Bittensor — The Decentralized AI Network</title>
+<title>TaoHQ — Your Plain-English Guide to Bittensor & TAO</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
 <style>
   :root {
     --black: #050709;
@@ -18,7 +18,7 @@
     --green-dim: rgba(0,255,157,0.6);
     --amber: #ffa040;
     --white: #e8f4ff;
-    --muted: #6a8aa8;
+    --muted: #a8c4d8;
     --glow-cyan: 0 0 40px rgba(0,200,255,0.25);
     --glow-green: 0 0 40px rgba(0,255,157,0.2);
   }
@@ -28,7 +28,7 @@
   body {
     background: var(--black);
     color: var(--white);
-    font-family: 'Syne', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     overflow-x: hidden;
     line-height: 1.6;
   }
@@ -66,18 +66,42 @@
     border-bottom: 1px solid var(--border);
   }
   .nav-logo {
-    font-family: 'Space Mono', monospace;
-    font-size: 1.1rem; font-weight: 700;
-    color: var(--cyan);
-    letter-spacing: 0.08em;
+    display: inline-flex; align-items: center; gap: 10px;
     text-decoration: none;
   }
-  .nav-logo span { color: var(--white); }
+  .nav-logo-icon {
+    width: 34px; height: 34px;
+    background: linear-gradient(135deg, var(--cyan) 0%, var(--green) 100%);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 1.05rem; font-weight: 800; color: var(--black);
+    box-shadow: 0 0 16px rgba(0,200,255,0.45);
+    flex-shrink: 0;
+  }
+  .nav-logo-text {
+    display: flex; flex-direction: column; line-height: 1.1;
+  }
+  .nav-logo-name {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.01em;
+  }
+  .nav-logo-name em {
+    font-style: normal;
+    color: var(--cyan);
+  }
+  .nav-logo-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem; color: var(--muted);
+    letter-spacing: 0.12em; text-transform: uppercase;
+  }
   .nav-links { display: flex; gap: 32px; list-style: none; }
   .nav-links a {
-    font-family: 'Space Mono', monospace;
-    font-size: 0.72rem; color: var(--muted); text-decoration: none;
-    letter-spacing: 0.1em; text-transform: uppercase;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem; color: var(--muted); text-decoration: none;
+    letter-spacing: 0.03em;
     transition: color 0.2s;
   }
   .nav-links a:hover { color: var(--cyan); }
@@ -109,25 +133,55 @@
 
   .hero-tag {
     display: inline-flex; align-items: center; gap: 8px;
-    font-family: 'Space Mono', monospace;
-    font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem; letter-spacing: 0.08em;
     color: var(--cyan); border: 1px solid var(--border);
-    padding: 6px 16px; border-radius: 2px;
+    padding: 7px 18px; border-radius: 20px;
     margin-bottom: 32px;
     animation: fadeUp 0.8s ease both;
   }
   .hero-tag::before { content: '●'; font-size: 0.5rem; animation: blink 1.5s step-end infinite; }
   @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
 
-  h1 {
-    font-size: clamp(3rem, 8vw, 6.5rem);
-    font-weight: 800; line-height: 1.0;
-    letter-spacing: -0.03em;
-    animation: fadeUp 0.8s 0.15s ease both;
-  }
+  h1 { font-family: 'Fraunces', serif; font-weight: 800; line-height: 1.0; letter-spacing: -0.02em; }
   h1 .tau { color: var(--cyan); }
   h1 .bit { color: var(--white); }
   h1 .tensor { color: var(--green); }
+
+  .hero-brand {
+    display: flex; flex-direction: column; align-items: center; gap: 20px;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+  .hero-logo-lockup {
+    display: inline-flex; align-items: center; gap: 18px;
+  }
+  .hero-logo-icon {
+    width: 72px; height: 72px;
+    background: linear-gradient(135deg, var(--cyan) 0%, var(--green) 100%);
+    border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 2.2rem; font-weight: 800; color: var(--black);
+    box-shadow: 0 0 40px rgba(0,200,255,0.5), 0 0 80px rgba(0,200,255,0.2);
+    flex-shrink: 0;
+  }
+  .hero-logo-name {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(3.5rem, 9vw, 7rem);
+    font-weight: 800; line-height: 1.0;
+    letter-spacing: -0.02em;
+    color: var(--white);
+  }
+  .hero-logo-name em { font-style: normal; color: var(--cyan); }
+  .hero-bittensor {
+    font-family: 'DM Mono', monospace;
+    font-size: clamp(0.9rem, 2.2vw, 1.25rem);
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--green);
+    opacity: 0.9;
+  }
 
   .hero-sub {
     max-width: 620px; margin: 28px auto 0;
@@ -141,10 +195,11 @@
     animation: fadeUp 0.8s 0.45s ease both;
   }
   .btn {
-    font-family: 'Space Mono', monospace; font-size: 0.8rem;
-    letter-spacing: 0.1em; text-transform: uppercase;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
     padding: 14px 28px; text-decoration: none;
-    border-radius: 2px; transition: all 0.2s; cursor: pointer;
+    border-radius: 6px; transition: all 0.2s; cursor: pointer;
   }
   .btn-primary {
     background: var(--cyan); color: var(--black); font-weight: 700;
@@ -192,16 +247,17 @@
   }
 
   .section-tag {
-    font-family: 'Space Mono', monospace;
-    font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
     color: var(--green); margin-bottom: 16px;
   }
   .section-tag::before { content: '// '; opacity: 0.5; }
 
   h2 {
+    font-family: 'Fraunces', serif;
     font-size: clamp(2rem, 5vw, 3.2rem);
     font-weight: 800; line-height: 1.1;
-    letter-spacing: -0.02em; margin-bottom: 20px;
+    letter-spacing: -0.01em; margin-bottom: 20px;
   }
 
   .lead {
@@ -289,7 +345,7 @@
     width: 64px; height: 64px; flex-shrink: 0;
     border: 2px solid var(--cyan); border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
-    font-family: 'Space Mono', monospace; font-size: 1.1rem; font-weight: 700;
+    font-family: 'DM Mono', monospace; font-size: 1.1rem; font-weight: 500;
     color: var(--cyan); background: var(--black);
     position: relative; z-index: 1;
     box-shadow: 0 0 20px rgba(0,200,255,0.2);
@@ -307,11 +363,11 @@
 
   .chip-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .chip {
-    font-family: 'Space Mono', monospace; font-size: 0.72rem;
-    padding: 5px 12px; border-radius: 2px;
+    font-family: 'DM Mono', monospace; font-size: 0.75rem;
+    padding: 5px 12px; border-radius: 4px;
     border: 1px solid var(--border); color: var(--cyan);
     background: rgba(0,200,255,0.05);
-    letter-spacing: 0.05em;
+    letter-spacing: 0.03em;
   }
   .chip.green { color: var(--green); border-color: rgba(0,255,157,0.2); background: rgba(0,255,157,0.04); }
   .chip.amber { color: var(--amber); border-color: rgba(255,160,64,0.2); background: rgba(255,160,64,0.04); }
@@ -348,15 +404,15 @@
 
   .subnet-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
   .subnet-num {
-    font-family: 'Space Mono', monospace; font-size: 0.7rem;
+    font-family: 'DM Mono', monospace; font-size: 0.7rem;
     color: var(--muted); background: rgba(255,255,255,0.05);
-    padding: 3px 8px; border-radius: 2px;
+    padding: 3px 8px; border-radius: 4px;
   }
   .subnet-name {
     font-size: 1rem; font-weight: 700; color: var(--white);
   }
   .subnet-ticker {
-    font-family: 'Space Mono', monospace; font-size: 0.72rem;
+    font-family: 'DM Mono', monospace; font-size: 0.75rem;
     color: var(--cyan); margin-left: auto;
   }
   .subnet-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.65; }
@@ -373,9 +429,10 @@
   }
   .stake-card .badge {
     display: inline-block;
-    font-family: 'Space Mono', monospace; font-size: 0.65rem;
-    letter-spacing: 0.12em; text-transform: uppercase;
-    padding: 4px 10px; border-radius: 2px; margin-bottom: 16px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 4px; margin-bottom: 16px;
   }
   .badge-safe { background: rgba(0,255,157,0.1); color: var(--green); border: 1px solid rgba(0,255,157,0.2); }
   .badge-medium { background: rgba(0,200,255,0.1); color: var(--cyan); border: 1px solid rgba(0,200,255,0.2); }
@@ -393,8 +450,8 @@
   .code-block {
     background: #040810;
     border: 1px solid var(--border);
-    border-radius: 4px; padding: 20px 24px;
-    font-family: 'Space Mono', monospace; font-size: 0.82rem;
+    border-radius: 6px; padding: 20px 24px;
+    font-family: 'DM Mono', monospace; font-size: 0.82rem;
     color: #a8d4f5; line-height: 1.8; margin: 16px 0;
     overflow-x: auto;
   }
@@ -411,8 +468,8 @@
     align-items: start;
   }
   .glossary-term {
-    font-family: 'Space Mono', monospace; font-size: 0.82rem;
-    color: var(--cyan); font-weight: 700;
+    font-family: 'DM Mono', monospace; font-size: 0.82rem;
+    color: var(--cyan); font-weight: 500;
   }
   .glossary-def { font-size: 0.9rem; color: var(--muted); line-height: 1.65; }
 
@@ -467,15 +524,17 @@
   .newsletter-left { position: relative; z-index: 1; }
   .newsletter-left .nl-tag {
     display: inline-block;
-    font-family: 'Space Mono', monospace; font-size: 0.68rem;
-    letter-spacing: 0.2em; text-transform: uppercase;
+    font-family: 'DM Sans', sans-serif; font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
     color: var(--cyan); margin-bottom: 20px;
   }
   .newsletter-left .nl-tag::before { content: '// '; opacity: 0.5; }
   .newsletter-left h2 {
+    font-family: 'Fraunces', serif;
     font-size: clamp(1.8rem, 4vw, 2.8rem);
     font-weight: 800; line-height: 1.1;
-    letter-spacing: -0.02em; margin-bottom: 20px;
+    letter-spacing: -0.01em; margin-bottom: 20px;
   }
   .newsletter-left p {
     font-size: 1rem; color: var(--muted); line-height: 1.75; margin-bottom: 28px;
@@ -519,17 +578,18 @@
   .form-group { margin-bottom: 16px; }
   .form-group label {
     display: block;
-    font-family: 'Space Mono', monospace; font-size: 0.68rem;
-    letter-spacing: 0.12em; text-transform: uppercase;
+    font-family: 'DM Sans', sans-serif; font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase;
     color: var(--muted); margin-bottom: 8px;
   }
   .form-group input {
     width: 100%;
     background: rgba(255,255,255,0.04);
     border: 1px solid rgba(0,200,255,0.2);
-    border-radius: 4px;
+    border-radius: 6px;
     padding: 13px 16px;
-    font-family: 'Syne', sans-serif; font-size: 0.95rem;
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
     color: var(--white);
     outline: none;
     transition: border-color 0.2s, box-shadow 0.2s;
@@ -544,9 +604,9 @@
     width: 100%;
     background: linear-gradient(135deg, var(--cyan) 0%, #0099cc 100%);
     color: var(--black);
-    font-family: 'Space Mono', monospace; font-size: 0.85rem;
-    font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-    border: none; border-radius: 4px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    font-weight: 700; letter-spacing: 0.04em;
+    border: none; border-radius: 6px;
     padding: 15px 24px;
     cursor: pointer;
     transition: all 0.2s;
@@ -635,7 +695,13 @@
 
 <!-- NAV -->
 <nav>
-  <a href="#" class="nav-logo">τ <span>BITTENSOR</span></a>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">τ</div>
+    <div class="nav-logo-text">
+      <span class="nav-logo-name">Tao<em>HQ</em></span>
+      <span class="nav-logo-sub">Bittensor Guide</span>
+    </div>
+  </a>
   <ul class="nav-links">
     <li><a href="#what-is">What Is It</a></li>
     <li><a href="#buy">Buy TAO</a></li>
@@ -654,10 +720,13 @@
 
   <div class="hero-tag">Plain-English Guide — No Tech Degree Required</div>
 
-  <h1>
-    <span class="tau">τ TAO</span> &amp;<br>
-    <span class="bit">Bit</span><span class="tensor">tensor</span>
-  </h1>
+  <div class="hero-brand">
+    <div class="hero-logo-lockup">
+      <div class="hero-logo-icon">τ</div>
+      <div class="hero-logo-name">Tao<em>HQ</em></div>
+    </div>
+    <div class="hero-bittensor">Bittensor Guide</div>
+  </div>
 
   <p class="hero-sub">
     Imagine if thousands of people around the world shared their computers to build smarter AI — 
@@ -1325,7 +1394,10 @@
 
 <!-- ─── FOOTER ─── -->
 <footer>
-  <div class="logo">τ BITTENSOR GUIDE</div>
+  <div class="logo" style="display:inline-flex; align-items:center; gap:10px; justify-content:center;">
+    <div style="width:30px; height:30px; background:linear-gradient(135deg,var(--cyan),var(--green)); border-radius:7px; display:flex; align-items:center; justify-content:center; font-family:'Fraunces',serif; font-weight:800; color:var(--black); font-size:0.95rem; box-shadow:0 0 12px rgba(0,200,255,0.4);">τ</div>
+    <span style="font-family:'Fraunces',serif; font-weight:700; font-size:1rem; color:var(--white);">Tao<span style="color:var(--cyan);">HQ</span></span>
+  </div>
   <p>
     This guide is for educational purposes only and does not constitute financial advice. 
     Cryptocurrency investments carry significant risk. Always conduct your own research (DYOR) 
